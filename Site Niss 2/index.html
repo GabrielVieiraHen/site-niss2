@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIS2 Compliance Hub - Cursos e Soluções de Segurança</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e configurações básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #0056b3;
+            --secondary: #003d82;
+            --accent: #00a8e8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            gap: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn-header {
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background-color: #0090c9;
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+        
+        /* Seções de conteúdo */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Sobre a NIS 2 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .about-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .about-card h3 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        /* Cursos */
+        .courses {
+            background-color: var(--light);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-image {
+            height: 180px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .course-content {
+            padding: 25px;
+        }
+        
+        .course-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .course-content ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .course-content ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .course-content ul li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Software de Encriptação */
+        .encryption {
+            background: linear-gradient(135deg, #1a2a6c, #2a3c7c);
+            color: white;
+        }
+        
+        .encryption-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .encryption-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .encryption-content p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .encryption-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .encryption-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .encryption-features li i {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .encryption-image {
+            text-align: center;
+        }
+        
+        .encryption-image i {
+            font-size: 10rem;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+        
+        /* Requisitos */
+        .requirements {
+            background-color: var(--light);
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .requirement-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .requirement-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 40px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin: 30px 0;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            position: absolute;
+            width: 300px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .timeline-content.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover::after {
+            background-color: var(--accent);
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            right: -320px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            left: -320px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* Modal de Contato */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-content h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .modal-content p {
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+        
+        .contact-info {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .close-modal {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .close-modal:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-light:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                left: 0;
+                right: auto;
+                width: calc(100% - 70px);
+                top: 80px;
+                transform: none;
+            }
+            
+            .header-buttons {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .encryption-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .encryption-image {
+                order: -1;
+            }
+            
+            .encryption-image i {
+                font-size: 8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>NIS2 Compliance Hub</h1>
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="#sobre">Sobre a NIS 2</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#software">Software</a></li>
+                        <li><a href="#requisitos">Requisitos</a></li>
+                        <li><a href="#cronograma">Cronograma</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="header-buttons">
+                    <a href="#" class="btn-header btn-primary" id="buy-course-header">Comprar Curso</a>
+                    <a href="#" class="btn-header btn-outline" id="buy-software-header">Software de Encriptação</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>NIS2 Compliance Hub: Sua Solução Completa para a Diretiva NIS 2</h2>
+            <p>Cursos especializados, software de encriptação e consultoria para garantir que sua organização esteja em conformidade com a nova diretiva europeia de segurança cibernética.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-large" id="buy-course-hero">Comprar Curso NIS 2</a>
+                <a href="#" class="btn btn-large" id="buy-software-hero">Adquirir Software de Encriptação</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre a NIS 2 -->
+    <section id="sobre">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que é a Diretiva NIS 2?</h2>
+                <p>A Diretiva (UE) 2022/2555, conhecida como NIS 2, atualiza e expande o âmbito da diretiva original sobre segurança de redes e sistemas de informação.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3><i class="fas fa-expand-arrows-alt"></i> Âmbito Expandido</h3>
+                    <p>A NIS 2 abrange mais setores e inclui empresas de médio e grande porte em setores considerados essenciais e importantes.</p>
+                </div>
+                <div class="about-card">
+                    <h3><i class="fas fa-shield-alt"></i> Medidas de Segurança</h3>
+                    <p>Estabelece requisitos mínimos de segurança cibernética que as entidades devem implementar para proteger suas redes e sistemas.</p>
+                </div>
+                <div class="about-card">
+                    <h3><i class="fas fa-bell"></i> Notificação de Incidentes</h3>
+                    <p>Reforça as obrigações de notificação de incidentes de segurança significativos às autoridades competentes.</p>
+                </div>
+                <div class="about-card">
+                    <h3><i class="fas fa-gavel"></i> Supervisão e Fiscalização</h3>
+                    <p>Introduz mecanismos de supervisão mais rigorosos e sanções por incumprimento mais severas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cursos -->
+    <section id="cursos" class="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cursos de Formação NIS 2</h2>
+                <p>Programas de formação especializados para ajudar sua organização a compreender e implementar os requisitos da Diretiva NIS 2.</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso para Gestores</h3>
+                        <p>Formação especializada para gestores e tomadores de decisão sobre os requisitos da NIS 2.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Compreensão dos requisitos legais</li>
+                            <li><i class="fas fa-check"></i> Gestão de riscos de segurança</li>
+                            <li><i class="fas fa-check"></i> Planos de conformidade</li>
+                            <li><i class="fas fa-check"></i> Certificado de conclusão</li>
+                        </ul>
+                        <div class="course-price">€ 24.99</div>
+                        <a href="#" class="btn btn-primary buy-course">Comprar Curso</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso para Técnicos</h3>
+                        <p>Formação técnica detalhada sobre implementação de medidas de segurança conforme a NIS 2.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Implementação de controles técnicos</li>
+                            <li><i class="fas fa-check"></i> Gestão de incidentes</li>
+                            <li><i class="fas fa-check"></i> Criptografia e proteção de dados</li>
+                            <li><i class="fas fa-check"></i> Certificado de conclusão</li>
+                        </ul>
+                        <div class="course-price">€ 49.99</div>
+                        <a href="#" class="btn btn-primary buy-course">Comprar Curso</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso Completo Organizacional</h3>
+                        <p>Programa abrangente para toda a organização com formação para diferentes níveis.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Módulos para gestores e técnicos</li>
+                            <li><i class="fas fa-check"></i> Avaliação de conformidade</li>
+                            <li><i class="fas fa-check"></i> Consultoria personalizada</li>
+                            <li><i class="fas fa-check"></i> Certificados para todos os participantes</li>
+                        </ul>
+                        <div class="course-price">€ 149.99</div>
+                        <a href="#" class="btn btn-primary buy-course">Comprar Curso</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software de Encriptação -->
+    <section id="software" class="encryption">
+        <div class="container">
+            <div class="encryption-grid">
+                <div class="encryption-content">
+                    <h2>SecureEncrypt Pro</h2>
+                    <p>Nosso software de encriptação avançado foi desenvolvido especificamente para atender aos requisitos de segurança da Diretiva NIS 2.</p>
+                    <ul class="encryption-features">
+                        <li><i class="fas fa-lock"></i> Encriptação de dados em repouso e em trânsito</li>
+                        <li><i class="fas fa-shield-alt"></i> Proteção contra acesso não autorizado</li>
+                        <li><i class="fas fa-key"></i> Gestão centralizada de chaves de encriptação</li>
+                        <li><i class="fas fa-cloud"></i> Compatível com ambientes cloud e on-premise</li>
+                        <li><i class="fas fa-file-contract"></i> Relatórios de conformidade automáticos</li>
+                    </ul>
+                    <div class="encryption-buttons">
+                        <a href="#" class="btn btn-light btn-large buy-software">Adquirir Software</a>
+                        <a href="#" class="btn" style="background: transparent; border: 2px solid white;">Solicitar Demonstração</a>
+                    </div>
+                </div>
+                <div class="encryption-image">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requisitos -->
+    <section id="requisitos" class="requirements">
+        <div class="container">
+            <div class="section-title">
+                <h2>Principais Requisitos da NIS 2</h2>
+                <p>As organizações abrangidas pela diretiva devem implementar medidas técnicas e organizacionais adequadas para gerir os riscos de segurança.</p>
+            </div>
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <h3>Gestão de Riscos</h3>
+                    <p>Implementar políticas de gestão de riscos de segurança com abordagem baseada em risco.</p>
+                </div>
+                <div class="requirement-card">
+                    <h3>Segurança na Cadeia de Fornecimento</h3>
+                    <p>Garantir a segurança dos sistemas em toda a cadeia de fornecimento e relações com fornecedores.</p>
+                </div>
+                <div class="requirement-card">
+                    <h3>Resposta a Incidentes</h3>
+                    <p>Estabelecer planos de prevenção, deteção e resposta a incidentes de segurança.</p>
+                </div>
+                <div class="requirement-card">
+                    <h3>Proteção de Dados</h3>
+                    <p>Implementar medidas para garantir a segurança e resiliência dos sistemas de processamento.</p>
+                </div>
+                <div class="requirement-card">
+                    <h3>Formação e Consciencialização</h3>
+                    <p>Promover a formação e consciencialização em segurança cibernética entre os colaboradores.</p>
+                </div>
+                <div class="requirement-card">
+                    <h3>Políticas de Criptografia</h3>
+                    <p>Utilizar políticas e controlos de criptografia para proteger a confidencialidade e integridade dos dados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cronograma -->
+    <section id="cronograma">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cronograma de Implementação</h2>
+                <p>As organizações devem cumprir os requisitos da NIS 2 dentro dos prazos estabelecidos pela diretiva.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Outubro 2022</h3>
+                        <p>Publicação da Diretiva NIS 2 no Jornal Oficial da União Europeia.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Outubro 2024</h3>
+                        <p>Prazo para os Estados-Membros transporem a diretiva para a legislação nacional.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Abril 2025</h3>
+                        <p>Identificação das entidades abrangidas pela diretiva pelos Estados-Membros.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Outubro 2025</h3>
+                        <p>Entrada em vigor das disposições relativas à notificação de incidentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Prepare sua organização para a NIS 2</h2>
+            <p>Nossos cursos e soluções de software foram desenvolvidos para garantir que sua organização esteja em conformidade com a Diretiva NIS 2.</p>
+            <div class="cta-buttons">
+                <a href="#cursos" class="btn btn-light">Ver Cursos</a>
+                <a href="#software" class="btn btn-light">Conhecer o Software</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NIS2 Compliance Hub</h3>
+                    <p>Especialistas em implementação da Diretiva NIS 2 e segurança cibernética.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#sobre">Sobre a NIS 2</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#software">Software</a></li>
+                        <li><a href="#requisitos">Requisitos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Produtos</h3>
+                    <ul>
+                        <li><a href="#cursos">Curso para Gestores</a></li>
+                        <li><a href="#cursos">Curso para Técnicos</a></li>
+                        <li><a href="#cursos">Curso Organizacional</a></li>
+                        <li><a href="#software">SecureEncrypt Pro</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>Email: nis2compliancehub@outlook.com</li>
+                        <li>Telefone: +351 932 054 138</li>
+                        <li>Endereço: Lisboa, Portugal</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 NIS2 Compliance Hub. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Contato -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Entre em Contato</h3>
+            <p id="modal-description">Para adquirir nossos produtos, entre em contato conosco através dos seguintes canais:</p>
+            
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> Email: nis2compliancehub@outlook.com</p>
+                <p><i class="fas fa-phone"></i> Telefone: +351 932 054 138</p>
+            </div>
+            
+            <p>Envie-nos um email com suas informações e o produto de interesse. Entraremos em contato para combinar todos os detalhes!</p>
+            
+            <button class="close-modal" id="close-modal">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.remove('show');
+            });
+        });
+        
+        // Scroll suave para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Timeline hover effect
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            const content = item.querySelector('.timeline-content');
+            
+            item.addEventListener('mouseenter', () => {
+                content.classList.add('active');
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                content.classList.remove('active');
+            });
+        });
+
+        // Modal de contato
+        const modal = document.getElementById('contact-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        
+        // Função para abrir modal
+        function openModal(type) {
+            if (type === 'course') {
+                modalTitle.textContent = 'Comprar Curso NIS 2';
+                modalDescription.textContent = 'Para adquirir nossos cursos de formação, entre em contato conosco através dos seguintes canais:';
+            } else if (type === 'software') {
+                modalTitle.textContent = 'Adquirir Software de Encriptação';
+                modalDescription.textContent = 'Para adquirir nosso software SecureEncrypt Pro, entre em contato conosco através dos seguintes canais:';
+            }
+            modal.style.display = 'flex';
+        }
+        
+        // Fechar modal
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // Fechar modal clicando fora
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Adicionar eventos aos botões de compra
+        document.querySelectorAll('.buy-course, #buy-course-header, #buy-course-hero').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal('course');
+            });
+        });
+        
+        document.querySelectorAll('.buy-software, #buy-software-header, #buy-software-hero').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal('software');
+            });
+        });
+    </script>
+</body>
+</html>
